@@ -1,0 +1,16 @@
+[project]
+name = "pawnllm"
+version = "0.1.0"
+description = "Minimal and educational LLM trained on TinyStories."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.11.0",
+    "einops>=0.8.2",
+    "sentencepiece>=0.2.1",
+    "tqdm>=4.67.3",
+    "datasets>=4.8.4",
+]
+
+[tool.uv]
+package = false
