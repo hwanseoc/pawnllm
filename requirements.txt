@@ -1,5 +1,0 @@
-torch
-einops
-sentencepiece
-tqdm
-datasets

@@ -14,6 +14,12 @@ token_args = TokenArgs()
 warnings.filterwarnings("ignore", category=UserWarning, module="huggingface_hub")
 
 
+def load_tinystories_dataset():
+    os.makedirs(token_args.hf_cache_dir, exist_ok=True)
+    print(f"Using Hugging Face cache: {token_args.hf_cache_dir}")
+    return datasets.load_dataset("roneneldan/TinyStories", cache_dir=token_args.hf_cache_dir)
+
+
 def train_vocab():
     print(f"stage: train_vocab")
     os.makedirs(token_args.data_dir, exist_ok=True)
@@ -21,7 +27,7 @@ def train_vocab():
     prefix = os.path.join(token_args.data_dir, f"token{token_args.vocab_size}")
 
     print(f"Writing temporary file {tiny_file}")
-    dataset = datasets.load_dataset("roneneldan/TinyStories")
+    dataset = load_tinystories_dataset()
     text = dataset["train"]["text"]
     with open(tiny_file, "w", encoding="utf-8") as of:
         for paragraph in tqdm(text):
@@ -66,7 +72,7 @@ def process_paragraph(paragraph_chunk, tqdm_position):
 
 def pretokenize1():
     print(f"stage: pretokenize1")
-    dataset = datasets.load_dataset("roneneldan/TinyStories")
+    dataset = load_tinystories_dataset()
     text = dataset["train"]["text"]
     print(f"Text obtained")
 

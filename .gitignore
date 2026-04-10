@@ -160,4 +160,10 @@ cython_debug/
 #.idea/
 
 data/
+.cache/
+.venv/
+.claude/
+.codex/
+CLAUDE.md
+AGENTS.md
 .vscode/

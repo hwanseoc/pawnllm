@@ -1,5 +1,5 @@
+import os
 from dataclasses import dataclass
-
 
 @dataclass
 class ModelArgs:
@@ -28,6 +28,7 @@ class TrainArgs:
 @dataclass
 class TokenArgs:
     data_dir: str = "./data"
+    hf_cache_dir: str = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".cache", "huggingface")
     vocab_size: int = 12000
     num_cpu_thread: int = 8  # number of cpu thread used in pretokenize
     default_seq_len: int = 512
